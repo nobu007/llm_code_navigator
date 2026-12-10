@@ -9,4 +9,3 @@
 
 # the backend logger creates logs/app.log relative to the working directory
 logs/
-

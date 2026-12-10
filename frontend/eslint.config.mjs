@@ -1,5 +1,3 @@
-import { fileURLToPath } from 'node:url';
-
 import { FlatCompat } from '@eslint/eslintrc';
 import js from '@eslint/js';
 import tsPlugin from '@typescript-eslint/eslint-plugin';
@@ -7,12 +5,15 @@ import tsParser from '@typescript-eslint/parser';
 import importPlugin from 'eslint-plugin-import';
 
 const compat = new FlatCompat({
-  baseDirectory: fileURLToPath(new URL('.', import.meta.url)),
+  baseDirectory: import.meta.dirname,
   recommendedConfig: js.configs.recommended,
   allConfig: js.configs.all,
 });
 
-const config = [
+const eslintConfig = [
+  {
+    ignores: ['node_modules/**', '.next/**', 'out/**', 'coverage/**'],
+  },
   ...compat.extends(
     'eslint:recommended',
     'plugin:@typescript-eslint/recommended',
@@ -20,6 +21,7 @@ const config = [
     'prettier'
   ),
   {
+    files: ['**/*.{ts,tsx}'],
     languageOptions: {
       parser: tsParser,
     },
@@ -61,4 +63,4 @@ const config = [
   },
 ];
 
-export default config;
+export default eslintConfig;
