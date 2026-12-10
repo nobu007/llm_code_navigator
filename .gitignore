@@ -5,5 +5,12 @@
 .audit/development_direction.yml
 
 
+
 # backend test runs write logs here
 backend/logs/
+
+# local backend virtualenv used to run the backend suite
+.venv/
+
+# the backend logger creates logs/app.log relative to the working directory
+logs/

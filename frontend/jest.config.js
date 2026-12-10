@@ -1,11 +1,11 @@
 const nextJest = require('next/jest')
 
-const createJestConfig = nextJest({
-  dir: './',
-})
+const createJestConfig = nextJest({ dir: './' })
 
-const config = {
-  testEnvironment: 'jsdom',
+/** @type {import('jest').Config} */
+const customJestConfig = {
+  testEnvironment: 'jest-environment-jsdom',
+  testPathIgnorePatterns: ['<rootDir>/node_modules/', '<rootDir>/.next/'],
 }
 
-module.exports = createJestConfig(config)
+module.exports = createJestConfig(customJestConfig)
