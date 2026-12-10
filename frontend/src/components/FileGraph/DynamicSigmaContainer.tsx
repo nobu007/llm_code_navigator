@@ -14,7 +14,7 @@ interface DynamicSigmaContainerProps {
   children: React.ReactNode
 }
 
-const DynamicSigmaContainer: React.FC<DynamicSigmaContainerProps> = ({ files, relationships, children }) => {
+const DynamicSigmaContainer: React.FC<DynamicSigmaContainerProps> = ({ children }) => {
   return (
     <div style={{ height: "500px", width: "100%" }}>
       <SigmaContainer

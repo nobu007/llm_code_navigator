@@ -19,7 +19,9 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.10"
+          # Quoted so YAML keeps it a string; unquoted 3.10 is parsed as the
+          # float 3.1 and setup-python then fails with "Version 3.1 not found".
+          python-version: '3.10'
 
       - name: Install dependencies
         run: |
@@ -28,7 +30,12 @@ jobs:
 
       - name: Run tests
         run: |
-          PYTHONPATH=backend python -m unittest discover -s backend/tests
+          cd backend
+          python -m unittest discover -s tests
+
+      - name: Run backend tests using Docker Compose
+        run: |
+          docker compose run --rm --entrypoint python backend -m unittest discover -s tests
 
       - name: Build Docker image
         run: |
@@ -37,7 +44,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
 
       - name: Install frontend dependencies
         run: |
