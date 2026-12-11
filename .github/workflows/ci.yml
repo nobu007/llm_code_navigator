@@ -19,9 +19,9 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          # Quoted so YAML keeps it a string; unquoted 3.10 is parsed as the
-          # float 3.1 and setup-python then fails with "Version 3.1 not found".
-          python-version: '3.10'
+          # Must stay quoted: unquoted 3.10 is YAML-parsed as the float 3.1
+          # and setup-python fails with "Version 3.1 not found".
+          python-version: "3.10"
 
       - name: Install dependencies
         run: |
@@ -29,9 +29,9 @@ jobs:
           pip install -r backend/requirements.txt
 
       - name: Run tests
-        run: |
-          cd backend
-          python -m unittest discover -s tests
+        # Tests import `app.*`, so they must run with backend/ as the root.
+        working-directory: backend
+        run: python -m unittest discover -s tests
 
       - name: Run backend tests using Docker Compose
         run: |
@@ -44,23 +44,21 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
+          # Next.js 14 requires Node >= 18.17.
           node-version: '22'
 
       - name: Install frontend dependencies
-        run: |
-          cd frontend
-          npm ci
+        working-directory: frontend
+        run: npm ci
 
       - name: Run frontend tests
-        run: |
-          cd frontend
-          npm test
+        working-directory: frontend
+        run: npm test
 
       - name: Build frontend Docker image
         run: |
           docker build -t llm_code_navigator-frontend ./frontend
 
       - name: Run frontend linting
-        run: |
-          cd frontend
-          npm run lint
+        working-directory: frontend
+        run: npm run lint

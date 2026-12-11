@@ -85,7 +85,7 @@ const Layout: React.FC<LayoutProps> = ({ fileSystem, getFileContent, getPmdResul
         </HStack>
         <HStack align="stretch" spacing={4} height="calc(100vh - 100px)">
           <Box width="300px" overflowY="auto" borderWidth={1} borderRadius="md" p={2}>
-            <DynamicFileList files={fileSystem.files} onFileSelect={handleFileSelect} />
+            <DynamicFileList files={fileSystem.files} onFileSelect={(file) => { void handleFileSelect(file) }} />
           </Box>
           <Box flex={1}>
             <Tabs isFitted variant="enclosed" index={activeTab} onChange={(index) => setActiveTab(index)}>
@@ -99,7 +99,7 @@ const Layout: React.FC<LayoutProps> = ({ fileSystem, getFileContent, getPmdResul
                   <DynamicFileContent fileName={selectedFile?.name || null} content={fileContent} />
                 </TabPanel>
                 <TabPanel>
-                  <DynamicFileGraph fileData={fileSystem} onNodeSelect={handleFileSelect} />
+                  <DynamicFileGraph fileData={fileSystem} onNodeSelect={(file) => { void handleFileSelect(file) }} />
                 </TabPanel>
                 <TabPanel>
                   <DynamicPmdResult result={pmdResult ? JSON.stringify(pmdResult) : null} />
