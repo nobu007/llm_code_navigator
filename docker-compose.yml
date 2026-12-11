@@ -15,7 +15,7 @@ services:
     networks:
       - app-network
     hostname: backend
-    command: ["python", "-m", "app.main"]
+    entrypoint: ["python", "-m", "app.main"]
 
   frontend:
     build:
