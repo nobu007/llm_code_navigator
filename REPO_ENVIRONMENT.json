@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "repository_id": "llm_code_navigator",
+  "languages": ["Python", "TypeScript", "JavaScript"],
+  "runtime": ["Docker Compose", "FastAPI", "Next.js"],
+  "documented_verification": [
+    "docker compose run --rm --entrypoint python backend -m unittest discover -s tests",
+    "repository CI workflow: .github/workflows/ci.yml"
+  ]
+}
