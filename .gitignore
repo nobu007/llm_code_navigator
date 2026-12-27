@@ -9,3 +9,9 @@
 
 # the backend logger creates logs/app.log relative to the working directory
 logs/
+
+# Serena (MCP coding agent) local tool configuration
+.serena/
+
+# run-local transient proof artifacts (harness output/ directory)
+/output/
