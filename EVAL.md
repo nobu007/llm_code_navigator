@@ -1,0 +1,3 @@
+# Acceptance
+
+For API work, evaluate the externally visible HTTP status and JSON response against `backend/tests/test_api_endpoints.py` and the response models in `backend/app/models/file.py`. For file-content requests, include denied paths and traversal inputs so a response-format change cannot weaken path validation. Run `docker compose run --rm --entrypoint python backend -m unittest discover -s tests -p test_api_endpoints.py` for the current endpoint work, then use the repository's documented integration command when the change affects container integration. Document-only changes are checked against their source files and local links.
