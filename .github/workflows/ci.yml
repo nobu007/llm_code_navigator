@@ -56,6 +56,11 @@ jobs:
           cd frontend
           npm test
 
+      - name: Build frontend production bundle
+        run: |
+          cd frontend
+          npm run build
+
       - name: Build frontend Docker image
         run: |
           docker build -t llm_code_navigator-frontend ./frontend
