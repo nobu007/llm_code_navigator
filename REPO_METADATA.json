@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "verified_at": "2026-12-28T00:40:00+09:00",
+  "long_term": {
+    "summary": "コード参照APIの信頼性、フロントエンドのCI維持、文書と実装の整合を順に保つ。",
+    "source": "docs/GOAL_LONG_TERM.md",
+    "source_hash": "git-blob:2283f14a17c34d1d5b558a6365359236a5d8b893",
+    "updated_at": "2026-12-28"
+  },
+  "short_term": {
+    "summary": "宣言済み依存だけでbackendテストスイートを完走させる（LCN-TEST-1）。",
+    "source": "docs/GOAL.md",
+    "source_hash": "git-blob:c4c36ecbb9a1479b3aa03a8dfc2762a7b99f72b8",
+    "updated_at": "2026-12-28",
+    "status": "in_progress"
+  }
+}

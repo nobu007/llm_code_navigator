@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "languages": [
+    {
+      "name": "python",
+      "package_manager": "pip",
+      "markers": [
+        "backend/requirements.txt"
+      ]
+    },
+    {
+      "name": "node",
+      "package_manager": "npm",
+      "markers": [
+        "frontend/package.json",
+        "frontend/package-lock.json"
+      ]
+    }
+  ],
+  "generated": {
+    "by": "manual-rollout/repository-standard-rollout",
+    "at": "2026-12-28",
+    "evidence": [
+      "backend/requirements.txt",
+      "frontend/package.json",
+      "frontend/package-lock.json"
+    ]
+  }
+}
