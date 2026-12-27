@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "verified_at": "2026-12-26T15:55:18Z",
+  "long_term": {
+    "summary": "コード参照APIの利用手順を文書どおり再現できる状態にし、未使用資産の扱いを確定する全体計画。",
+    "source": "docs/GOAL_LONG_TERM.md",
+    "source_hash": "git-blob:fe84509f0c459c8dd36a15db905dcda549e99f90",
+    "updated_at": "2026-12-27"
+  },
+  "short_term": {
+    "summary": "PLAN-001 Wave 1。W-001（ready）で backend/README.md のエンドポイントとテスト手順を実コードに合わせる。",
+    "source": "ORDER.md",
+    "source_hash": "git-blob:a9652502364c577c5762e467607ef08ece8846b1",
+    "updated_at": "2026-12-27"
+  }
+}
