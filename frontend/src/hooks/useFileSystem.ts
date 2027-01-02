@@ -10,7 +10,7 @@ export function useFileSystem() {
   const [error, setError] = useState<Error | null>(null)
 
   useEffect(() => {
-    fetchFileSystemData()
+    void fetchFileSystemData()
   }, [])
 
   const fetchFileSystemData = async () => {

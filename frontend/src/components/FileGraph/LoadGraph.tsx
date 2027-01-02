@@ -44,14 +44,15 @@ const LoadGraph: React.FC<LoadGraphProps> = ({ files, relationships, onNodeClick
     loadGraph(graph);
 
     if (graph.order > 0) {
-      const { x, y } = graph.getNodeAttributes(graph.nodes()[0]);
+      const firstAttributes = graph.getNodeAttributes(graph.nodes()[0]) as { x: number; y: number };
+      const { x, y } = firstAttributes;
       camera.goto({ x, y, ratio: 1 }, { duration: 500 });
     }
 
     sigma.on("clickNode", (event) => {
       const nodeId = event.node;
-      const nodeAttributes = graph.getNodeAttributes(nodeId);
-      onNodeClick(nodeAttributes.file, event.event.original as MouseEvent);
+      const nodeAttributes = graph.getNodeAttributes(nodeId) as { file: FileNode };
+      onNodeClick(nodeAttributes.file, event.event.original);
     });
 
     console.log("Graph loaded:", graph.order, "nodes,", graph.size, "edges");
